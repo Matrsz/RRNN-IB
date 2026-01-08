@@ -128,12 +128,12 @@ p1 = plot(t, v1, label="V₁", xlabel="t", ylabel="V",
 plot!(p1, t, v2, label="V₂")
 
 println(1/calculate_firing_frequency(v1, t) |> u"ms")
-#time_offset, t1_spikes, t2_spikes = detect_desync(v1, v2, t)
+time_offset, t1_spikes, t2_spikes = detect_desync(v1, v2, t)
 #
-#p2 = plot(t, [ti in t1_spikes for ti in t], time_offset, linetype=:step)
-#plot!(t, [ti in t2_spikes for ti in t], time_offset, linetype=:step)
+p2 = plot(t, [ti in t1_spikes for ti in t], time_offset, linetype=:step)
+plot!(t, [ti in t2_spikes for ti in t], time_offset, linetype=:step)
 #
-#p12 = plot(p1,p2,layout=(2,1))
+p12 = plot(p1,p2,layout=(2,1))
 v1 = getindex.(results[g_values[2]].u, 1) .|> u"mV"
 v2 = getindex.(results[g_values[2]].u, 5) .|> u"mV"
 t = results[g_values[2]].t 
@@ -147,6 +147,8 @@ p2 = plot(t, v1, label="V₁", xlabel="t", ylabel="V",
 plot!(p2, t, v2, label="V₂")
 
 plot(p1, p2, layout=(2,1))
+
+savefig("disparos.png")
 
 frequencies = []
 

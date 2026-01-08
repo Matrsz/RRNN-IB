@@ -102,3 +102,5 @@ plot!(plt, temperaturas, overlap_medio - overlap_desvio, color=:black, lw = 1, l
 # Guardar
 savefig(plt, "p4/pics/hopfield_stochastic_overlap_vs_T_dispersion.png")
 println("\n✅ Gráfico guardado en pics/hopfield_stochastic_overlap_vs_T_dispersion.png")
+
+
